@@ -667,61 +667,53 @@
 
     /* Footer Thương hiệu */
     .footer-brand {
-        max-width: 600px; margin: 44px auto 0; padding: 28px 24px;
-        text-align: center; color: #7a6a60; font-size: 0.85rem; line-height: 1.6;
-        background: linear-gradient(145deg, var(--cream), var(--white));
-        border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 14px;
-        box-shadow: 0 12px 30px rgba(139, 0, 0, 0.09);
-        position: relative; overflow: hidden;
+        margin: 34px auto 0; padding: 12px 0 0;
+        text-align: center; color: #7a6a60; font-size: 0.82rem; line-height: 1.6;
     }
-    .footer-brand::before {
-        content: ''; position: absolute; top: 0; left: 18%; right: 18%; height: 3px;
-        background: linear-gradient(90deg, transparent, var(--gold), var(--red-main), var(--gold), transparent);
+    .footer-divider {
+        display: flex; align-items: center; gap: 16px;
+        width: min(100%, 360px); margin: 0 auto 18px;
     }
+    .footer-divider span {
+        flex: 1; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55));
+    }
+    .footer-divider span:last-child { background: linear-gradient(90deg, rgba(212, 175, 55, 0.55), transparent); }
+    .footer-divider svg { flex: 0 0 17px; width: 17px; height: 17px; color: var(--gold); }
     .footer-brand h4 {
         font-family: 'Playfair Display', serif; color: var(--red-deep);
-        font-size: 1.3rem; letter-spacing: 2px; margin-bottom: 5px; font-weight: 700;
+        font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 4px; font-weight: 700;
     }
     .footer-brand .brand-subtitle {
-        color: #8a7067; font-size: 0.78rem; letter-spacing: 0.4px;
+        color: #8a7067; font-size: 0.76rem; letter-spacing: 0.3px;
     }
     .footer-brand .brand-info {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-        gap: 12px; max-width: 520px; margin: 20px auto 0;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+        gap: 8px 24px; margin: 12px auto 0;
     }
     .footer-brand .brand-contact {
-        display: flex; align-items: center; gap: 12px; min-width: 0; padding: 13px 15px;
-        color: #6f5750; text-align: left; text-decoration: none;
-        background: rgba(255, 255, 255, 0.82);
-        border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 10px;
-        box-shadow: 0 3px 10px rgba(139, 0, 0, 0.04);
-        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        display: inline-flex; align-items: center; gap: 7px; min-width: 0;
+        padding: 3px 4px; color: #6f5750; text-decoration: none;
+        transition: color 0.2s ease, transform 0.2s ease;
     }
     .footer-brand .brand-contact:hover {
-        transform: translateY(-3px); background: var(--white);
-        border-color: var(--gold); box-shadow: 0 9px 20px rgba(139, 0, 0, 0.12);
+        color: var(--red-main); transform: translateY(-1px);
     }
     .footer-brand .brand-contact:focus-visible {
         outline: 2px solid var(--red-main); outline-offset: 3px;
     }
     .footer-brand .brand-contact-icon {
-        display: flex; flex: 0 0 40px; width: 40px; height: 40px;
-        align-items: center; justify-content: center;
-        color: var(--red-main); background: var(--red-pale);
-        border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 50%;
-        transition: color 0.25s ease, background 0.25s ease;
+        display: flex; flex: 0 0 16px; width: 16px; height: 16px;
+        align-items: center; justify-content: center; color: var(--gold-dark);
     }
-    .footer-brand .brand-contact:hover .brand-contact-icon {
-        color: var(--red-dark); background: #fff2d6;
-    }
-    .footer-brand .brand-contact-icon svg { width: 18px; height: 18px; }
-    .footer-brand .brand-contact-copy { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .footer-brand .brand-contact-icon svg { width: 15px; height: 15px; }
+    .footer-brand .brand-contact-copy { display: inline-flex; flex-wrap: wrap; min-width: 0; gap: 4px; }
     .footer-brand .brand-contact-label {
-        color: #9a8175; font-size: 0.68rem; font-weight: 600;
-        letter-spacing: 1px; text-transform: uppercase;
+        color: #8a7067; font-size: 0.76rem; font-weight: 600;
     }
+    .footer-brand .brand-contact-label::after { content: ':'; }
     .footer-brand .brand-contact-value {
-        color: var(--red-deep); font-size: 0.82rem; font-weight: 600;
+        color: inherit; font-size: 0.76rem; font-weight: 500;
         overflow-wrap: anywhere;
     }
 
@@ -1399,6 +1391,13 @@
 
             <!-- Footer Thương Hiệu -->
             <footer class="footer-brand">
+                <div class="footer-divider" aria-hidden="true">
+                    <span></span>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.5 14.2 9.8 21.5 12l-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2L12 2.5Z"/>
+                    </svg>
+                    <span></span>
+                </div>
                 <h4>HMB Agency</h4>
                 <p class="brand-subtitle">Đồng hành lưu giữ những khoảnh khắc đáng nhớ</p>
                 <div class="brand-info">
@@ -1559,29 +1558,50 @@
         const slider = document.getElementById('albumSlider');
         const slides = slider.querySelectorAll('.album-slide');
         if (!slides.length) return;
-        
-        const slideWidth = slides[0].offsetWidth + 16;
-        let currentIndex = Math.round(slider.scrollLeft / slideWidth);
-        
-        currentIndex += dir;
-        
+
+        let currentIndex = getCurrentAlbumIndex(slider, slides) + dir;
         if (currentIndex >= slides.length) currentIndex = 0;
         if (currentIndex < 0) currentIndex = slides.length - 1;
-        
-        slider.scrollTo({
-            left: slides[currentIndex].offsetLeft - slider.offsetLeft - 8,
-            behavior: 'smooth'
-        });
+
+        scrollToSlide(currentIndex);
     }
 
     function scrollToSlide(index) {
         const slider = document.getElementById('albumSlider');
         const slides = slider.querySelectorAll('.album-slide');
         if (!slides[index]) return;
+
+        const sliderRect = slider.getBoundingClientRect();
+        const slideRect = slides[index].getBoundingClientRect();
+        const sliderCenter = sliderRect.left + slider.clientLeft + slider.clientWidth / 2;
+        const slideCenter = slideRect.left + slideRect.width / 2;
         slider.scrollTo({
-            left: slides[index].offsetLeft - slider.offsetLeft - 8,
+            left: slider.scrollLeft + slideCenter - sliderCenter,
             behavior: 'smooth'
         });
+    }
+
+    function getCurrentAlbumIndex(slider, slides) {
+        const maxScrollLeft = slider.scrollWidth - slider.clientWidth;
+        if (slider.scrollLeft <= 1) return 0;
+        if (slider.scrollLeft >= maxScrollLeft - 1) return slides.length - 1;
+
+        const sliderRect = slider.getBoundingClientRect();
+        const sliderCenter = sliderRect.left + slider.clientLeft + slider.clientWidth / 2;
+        let activeIndex = 0;
+        let closestDistance = Infinity;
+
+        slides.forEach((slide, index) => {
+            const slideRect = slide.getBoundingClientRect();
+            const slideCenter = slideRect.left + slideRect.width / 2;
+            const distance = Math.abs(slideCenter - sliderCenter);
+            if (distance < closestDistance) {
+                closestDistance = distance;
+                activeIndex = index;
+            }
+        });
+
+        return activeIndex;
     }
 
     function updateActiveDot() {
@@ -1589,13 +1609,8 @@
         const slides = slider.querySelectorAll('.album-slide');
         const dots = document.querySelectorAll('.slider-dot');
         if (!slides.length) return;
-        
-        const scrollLeft = slider.scrollLeft;
-        const slideWidth = slides[0].offsetWidth + 16;
 
-        let activeIndex = Math.round(scrollLeft / slideWidth);
-        activeIndex = Math.max(0, Math.min(activeIndex, slides.length - 1));
-
+        const activeIndex = getCurrentAlbumIndex(slider, slides);
         dots.forEach((dot, i) => {
             dot.classList.toggle('active', i === activeIndex);
         });
