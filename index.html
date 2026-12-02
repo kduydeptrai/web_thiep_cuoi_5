@@ -871,7 +871,7 @@
         grid-template-columns: repeat(auto-fit, minmax(min(155px, 42vw), 1fr)) !important;
         grid-auto-rows: minmax(48px, auto) !important;
         align-content: center !important;
-        justify-items: stretch !important;
+        justify-items: center !important;
         align-items: center !important;
         gap: 12px !important;
         padding: 10px !important;
@@ -884,9 +884,9 @@
     #wishRibbons .wish-ribbon {
         position: relative !important;
         inset: auto !important;
-        width: 100% !important;
+        width: min(100%, 240px) !important;
         min-width: 0 !important;
-        max-width: none !important;
+        max-width: 240px !important;
         height: auto !important;
         min-height: 48px !important;
         margin: 0 !important;
@@ -1003,7 +1003,8 @@
             left: 3vw !important;
             top: 6vh !important;
             bottom: 20vh !important;
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            grid-template-columns: repeat(auto-fit, minmax(min(140px, 42vw), 220px)) !important;
+            justify-content: center !important;
             gap: 9px !important;
             padding: 6px !important;
             align-content: center !important;
